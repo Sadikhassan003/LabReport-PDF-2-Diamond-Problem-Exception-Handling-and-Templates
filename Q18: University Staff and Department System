@@ -1,0 +1,45 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+template <typename T>
+void displayValue(const T& val) {
+    cout << "Value: " << val << "\n";
+}
+
+class Person {
+protected:
+    string name;
+public:
+    explicit Person(string n = "") : name(move(n)) {}
+    virtual ~Person() = default;
+    virtual void displayRole() const { cout << "Person: " << name << "\n"; }
+};
+
+class AcademicStaff : virtual public Person {
+public:
+    explicit AcademicStaff(string n = "") : Person(move(n)) {}
+};
+
+class AdministrativeStaff : virtual public Person {
+public:
+    explicit AdministrativeStaff(string n = "") : Person(move(n)) {}
+};
+
+class DepartmentHead : public AcademicStaff, public AdministrativeStaff {
+public:
+    explicit DepartmentHead(string n)
+        : Person(n), AcademicStaff(n), AdministrativeStaff(n) {}
+    void displayRole() const override {
+        cout << "DepartmentHead (" << name << "): Teaching & dept admin.\n";
+    }
+};
+
+int main() {
+    Person* staff = new DepartmentHead("Dr. Karim");
+    staff->displayRole();
+    displayValue(101);
+    displayValue(string("CSE"));
+    delete staff;
+    return 0;
+}
