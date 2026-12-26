@@ -1,0 +1,26 @@
+#include <iostream>
+#include <stdexcept>
+using namespace std;
+
+class ExamResult {
+private:
+    double marks = 0.0;
+public:
+    void setMarks(double m) {
+        if (m < 0.0 || m > 100.0) throw out_of_range("Marks must be between 0 and 100.");
+        marks = m;
+    }
+    double getMarks() const { return marks; }
+};
+
+int main() {
+    ExamResult r;
+    try {
+        r.setMarks(105.0);
+    } catch (const exception& e) {
+        cout << "Error: " << e.what() << "\n";
+    }
+    r.setMarks(88.5);
+    cout << "Saved Marks: " << r.getMarks() << "\n";
+    return 0;
+}
