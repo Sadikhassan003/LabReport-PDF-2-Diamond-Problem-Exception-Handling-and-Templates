@@ -1,0 +1,23 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+template <typename T>
+class Result {
+private:
+    T value;
+public:
+    explicit Result(T v = T{}) : value(move(v)) {}
+    void setValue(T v) { value = move(v); }
+    T getValue() const { return value; }
+};
+
+int main() {
+    Result<int> r1(92);
+    Result<double> r2(3.92);
+    Result<string> r3("Distinction");
+
+    r1.setValue(95);
+    cout << r1.getValue() << ", " << r2.getValue() << ", " << r3.getValue() << "\n";
+    return 0;
+}
