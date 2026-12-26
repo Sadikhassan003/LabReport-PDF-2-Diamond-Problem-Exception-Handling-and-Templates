@@ -1,0 +1,31 @@
+#include <iostream>
+#include <stdexcept>
+#include <string>
+using namespace std;
+
+class Inventory {
+private:
+    string productName;
+    int availableQty;
+public:
+    Inventory(string name, int qty) : productName(move(name)), availableQty(qty) {}
+    void purchase(int qty) {
+        if (qty <= 0) throw invalid_argument("Purchase quantity must be positive.");
+        if (qty > availableQty) throw runtime_error("Not enough stock for " + productName);
+        availableQty -= qty;
+        cout << "Purchased " << qty << " of " << productName << ". Left: " << availableQty << "\n";
+    }
+};
+
+int main() {
+    Inventory inv("Mechanical Keyboard", 10);
+    try {
+        inv.purchase(0);
+        inv.purchase(25);
+    } catch (const invalid_argument& e) {
+        cout << "Invalid: " << e.what() << "\n";
+    } catch (const runtime_error& e) {
+        cout << "Stock error: " << e.what() << "\n";
+    }
+    return 0;
+}
