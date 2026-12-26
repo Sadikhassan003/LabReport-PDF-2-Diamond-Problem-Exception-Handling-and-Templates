@@ -1,0 +1,38 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Device {
+protected:
+    string deviceCode;
+public:
+    explicit Device(string code = "") : deviceCode(move(code)) {}
+    virtual ~Device() = default;
+    virtual void showDetails() const { cout << "Device: " << deviceCode << "\n"; }
+};
+
+class SecurityDevice : virtual public Device {
+public:
+    explicit SecurityDevice(string code = "") : Device(move(code)) {}
+};
+
+class EnvironmentalDevice : virtual public Device {
+public:
+    explicit EnvironmentalDevice(string code = "") : Device(move(code)) {}
+};
+
+class SmartHomeController : public SecurityDevice, public EnvironmentalDevice {
+public:
+    explicit SmartHomeController(string code)
+        : Device(code), SecurityDevice(code), EnvironmentalDevice(code) {}
+    void showDetails() const override {
+        cout << "SmartHomeController [" << deviceCode << "] monitoring security & climate.\n";
+    }
+};
+
+int main() {
+    Device* dev = new SmartHomeController("SHC-42");
+    dev->showDetails();
+    delete dev;
+    return 0;
+}
