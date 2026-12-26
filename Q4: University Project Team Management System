@@ -1,0 +1,46 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class UniversityMember {
+protected:
+    string name;
+public:
+    explicit UniversityMember(string n = "Default") : name(move(n)) {
+        cout << "UniversityMember ctor (" << name << ")\n";
+    }
+    virtual ~UniversityMember() = default;
+    virtual void displayDetails() const { cout << "Member: " << name << "\n"; }
+};
+
+class ResearchStudent : virtual public UniversityMember {
+public:
+    explicit ResearchStudent(string n = "RS") : UniversityMember(move(n)) {
+        cout << "ResearchStudent ctor\n";
+    }
+};
+
+class FacultySupervisor : virtual public UniversityMember {
+public:
+    explicit FacultySupervisor(string n = "FS") : UniversityMember(move(n)) {
+        cout << "FacultySupervisor ctor\n";
+    }
+};
+
+class ProjectCoordinator : public ResearchStudent, public FacultySupervisor {
+public:
+    explicit ProjectCoordinator(string n)
+        : UniversityMember(n), ResearchStudent(n), FacultySupervisor(n) {
+        cout << "ProjectCoordinator ctor\n";
+    }
+    void displayDetails() const override {
+        cout << "ProjectCoordinator: " << name << "\n";
+    }
+};
+
+int main() {
+    UniversityMember* u = new ProjectCoordinator("Prof. Ayesha Siddika");
+    u->displayDetails();
+    delete u;
+    return 0;
+}
