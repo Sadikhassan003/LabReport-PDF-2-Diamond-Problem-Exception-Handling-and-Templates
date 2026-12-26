@@ -1,0 +1,50 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Ambiguity demonstration (commented out so the file compiles):
+/*
+struct PersonBad { int id; string name; };
+struct StudentBad : PersonBad {};
+struct EmployeeBad : PersonBad {};
+struct RABad : StudentBad, EmployeeBad {
+    void f() { id = 1; } // ERROR: ambiguous member 'id'
+};
+*/
+
+class Person {
+protected:
+    int id;
+    string name;
+public:
+    Person(int i = 0, string n = "") : id(i), name(move(n)) {}
+    virtual ~Person() = default;
+    virtual void displayInfo() const {
+        cout << "Person -> ID: " << id << ", Name: " << name << "\n";
+    }
+};
+
+class Student : virtual public Person {
+public:
+    Student(int i = 0, string n = "") : Person(i, move(n)) {}
+};
+
+class Employee : virtual public Person {
+public:
+    Employee(int i = 0, string n = "") : Person(i, move(n)) {}
+};
+
+class ResearchAssistant : public Student, public Employee {
+public:
+    ResearchAssistant(int i, string n) : Person(i, move(n)), Student(i, n), Employee(i, n) {}
+    void displayInfo() const override {
+        cout << "ResearchAssistant -> ID: " << id << ", Name: " << name << "\n";
+    }
+};
+
+int main() {
+    Person* ptr = new ResearchAssistant(1001, "Farhan Kabir");
+    ptr->displayInfo();
+    delete ptr;
+    return 0;
+}
