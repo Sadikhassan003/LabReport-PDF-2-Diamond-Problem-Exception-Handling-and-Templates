@@ -1,0 +1,30 @@
+#include <iostream>
+using namespace std;
+
+template <typename T>
+void swapValues(T& a, T& b) {
+    cout << "[Generic template]\n";
+    T tmp = a; a = b; b = tmp;
+}
+
+void swapValues(int& a, int& b) {
+    cout << "[int overload]\n";
+    int tmp = a; a = b; b = tmp;
+}
+
+void swapValues(double& a, double& b) {
+    cout << "[double overload]\n";
+    double tmp = a; a = b; b = tmp;
+}
+
+int main() {
+    int i1 = 1, i2 = 2;
+    double d1 = 2.5, d2 = 7.5;
+    char c1 = 'x', c2 = 'y';
+
+    swapValues(i1, i2);
+    swapValues(d1, d2);
+    swapValues(c1, c2);
+    cout << c1 << " " << c2 << "\n";
+    return 0;
+}
