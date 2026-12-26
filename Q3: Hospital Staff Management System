@@ -1,0 +1,38 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class HospitalMember {
+protected:
+    string name;
+public:
+    explicit HospitalMember(string n = "") : name(move(n)) {}
+    virtual ~HospitalMember() = default;
+    virtual void displayRole() const { cout << "Hospital Member: " << name << "\n"; }
+};
+
+class Doctor : virtual public HospitalMember {
+public:
+    explicit Doctor(string n = "") : HospitalMember(move(n)) {}
+};
+
+class AdministrativeOfficer : virtual public HospitalMember {
+public:
+    explicit AdministrativeOfficer(string n = "") : HospitalMember(move(n)) {}
+};
+
+class MedicalDirector : public Doctor, public AdministrativeOfficer {
+public:
+    explicit MedicalDirector(string n)
+        : HospitalMember(n), Doctor(n), AdministrativeOfficer(n) {}
+    void displayRole() const override {
+        cout << "MedicalDirector (" << name << "): Clinical & administrative leadership.\n";
+    }
+};
+
+int main() {
+    HospitalMember* m = new MedicalDirector("Dr. Mahmudul Hasan");
+    m->displayRole();
+    delete m;
+    return 0;
+}
